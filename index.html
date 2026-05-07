@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F0F0F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>韩国之旅 2026 · 首尔 & 釜山</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Noto+Serif+SC:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5A3;
+  --dark: #0F0F0F;
+  --charcoal: #1A1A1A;
+  --deep: #141414;
+  --warm-white: #FAF7F2;
+  --text: rgba(255,255,255,0.90);
+  --muted: rgba(255,255,255,0.55);
+  --pad: 22px;
+}
+
+body {
+  background: var(--dark);
+  font-family: 'Noto Serif SC', serif;
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 70px; /* space for bottom nav */
+}
+
+.section { width: 100%; position: relative; overflow: hidden; padding: 52px var(--pad) 48px; }
+.sep { height: 2px; background: linear-gradient(to right, transparent, var(--gold), transparent); opacity: 0.2; }
+
+/* ── TYPOGRAPHY ── */
+.eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.gold { color: var(--gold); }
+.gold-bar { width: 38px; height: 2px; background: var(--gold); margin: 12px 0 18px; }
+.tag {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  margin-bottom: 14px;
+}
+
+/* ── INFO LIST ── */
+.info-list { list-style: none; margin-top: 12px; }
+.info-list li {
+  display: flex;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.82);
+}
+.info-list li:last-child { border-bottom: none; }
+.bullet { color: var(--gold); flex-shrink: 0; margin-top: 2px; font-size: 0.7rem; }
+
+/* ── BOXES ── */
+.highlight-box {
+  background: rgba(201,169,110,0.08);
+  border-left: 3px solid var(--gold);
+  padding: 16px 16px;
+  margin-top: 14px;
+  font-size: 1rem;
+  color: var(--gold-light);
+  line-height: 1.7;
+  border-radius: 0 4px 4px 0;
+}
+.route-box {
+  margin-top: 14px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 14px 16px;
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.75;
+  border-radius: 4px;
+}
+.route-box strong { color: var(--gold); }
+.section-divider { border: none; border-top: 1px solid rgba(201,169,110,0.15); margin: 22px 0; }
+.sub-heading { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 4px; }
+
+/* ══════════════════════════════
+   S1 — HERO
+══════════════════════════════ */
+#s1 {
+  padding: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+}
+#s1 .bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1538485399081-7191377e8241?w=1200&q=85') center 40% / cover no-repeat;
+  filter: brightness(0.32);
+}
+#s1 .overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.1) 60%, transparent 100%);
+}
+#s1 .content {
+  position: relative; z-index: 2;
+  padding: 0 var(--pad) 64px;
+  width: 100%;
+}
+#s1 .h-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--gold);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+}
+#s1 h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(4rem, 20vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 6px;
+  opacity: 0; animation: fadeUp 0.9s 0.4s forwards;
+}
+#s1 h1 .kr { color: var(--gold); font-style: italic; }
+#s1 .h-sub {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  opacity: 0; animation: fadeUp 0.9s 0.6s forwards;
+}
+#s1 .h-divider { width: 44px; height: 1px; background: var(--gold); margin: 0 auto 22px; opacity: 0; animation: fadeUp 0.9s 0.7s forwards; }
+#s1 .meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  opacity: 0; animation: fadeUp 0.9s 0.9s forwards;
+}
+#s1 .meta-item { text-align: center; }
+#s1 .meta-item .lbl { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; }
+#s1 .meta-item .val { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--warm-white); }
+
+/* ══════════════════════════════
+   S2 — ITINERARY
+══════════════════════════════ */
+#s2 { background: var(--charcoal); }
+#s2 .bg-fade {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=600&q=60') center / cover no-repeat;
+  opacity: 0.06;
+}
+.day-list { margin-top: 22px; position: relative; z-index: 1; }
+.day-item {
+  display: flex;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid rgba(201,169,110,0.12);
+}
+.day-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--gold);
+  opacity: 0.55;
+  min-width: 44px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.day-info .d-date { font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 3px; }
+.day-info .d-city { font-size: 1.05rem; font-weight: 600; color: var(--warm-white); margin-bottom: 3px; }
+.day-info .d-act { font-size: 0.9rem; color: var(--muted); line-height: 1.55; }
+
+/* ══════════════════════════════
+   PHOTO-HERO SLIDES (S3, S8)
+══════════════════════════════ */
+.photo-hero {
+  padding: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.photo-hero .bg { position: absolute; inset: 0; background-size: cover; background-position: center 30%; }
+.photo-hero .grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0.05) 100%);
+}
+.photo-hero .inner { position: relative; z-index: 2; padding: 40px var(--pad) 56px; }
+.photo-hero .big-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 14vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+.photo-hero .sub-italic {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-light);
+  margin-bottom: 22px;
+}
+.info-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.info-card {
+  background: rgba(8,8,8,0.8);
+  border: 1px solid rgba(201,169,110,0.2);
+  padding: 16px;
+  backdrop-filter: blur(8px);
+  border-radius: 4px;
+}
+.info-card .ic-icon { font-size: 1.4rem; margin-bottom: 6px; }
+.info-card .ic-title { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+.info-card .ic-body { font-size: 0.95rem; line-height: 1.65; color: rgba(255,255,255,0.78); }
+.metro-badge {
+  display: block;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.28);
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--gold-light);
+  margin-top: 14px;
+  border-radius: 4px;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════
+   PHOTO-TOP SLIDES (S4,5,6,9)
+   Photo on top, text below
+══════════════════════════════ */
+.photo-top { background: var(--charcoal); padding: 0; }
+.photo-top .hero-img {
+  width: 100%;
+  height: 58vw;
+  min-height: 240px;
+  max-height: 380px;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.8) saturate(1.1);
+}
+.photo-top .img-cap {
+  background: rgba(0,0,0,0.65);
+  padding: 8px 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+}
+.photo-top .text-body { padding: 30px var(--pad) 48px; }
+.photo-top .slide-head { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1.2; margin-bottom: 4px; }
+.photo-top .slide-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.1rem; color: var(--gold-light); }
+
+/* ══════════════════════════════
+   S7 — GANGNAM
+══════════════════════════════ */
+#s7 { background: var(--deep); }
+#s7 .bg-fade {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1617093727343-374698b1b08d?w=600&q=60') center / cover no-repeat;
+  opacity: 0.07;
+}
+.place-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; position: relative; z-index: 1; }
+.place-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 4px;
+  padding: 18px 16px;
+}
+.place-card .pc-icon { font-size: 1.6rem; margin-bottom: 8px; }
+.place-card .pc-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--warm-white); margin-bottom: 3px; }
+.place-card .pc-sub { font-size: 0.68rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+.place-card .pc-body { font-size: 0.95rem; line-height: 1.72; color: rgba(255,255,255,0.72); }
+
+/* ══════════════════════════════
+   S10 — FOOD
+══════════════════════════════ */
+#s10 { background: #0C0A05; }
+#s10 .bg-fade {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&q=60') center / cover no-repeat;
+  opacity: 0.09;
+}
+.food-list { display: flex; flex-direction: column; gap: 2px; margin-top: 22px; position: relative; z-index: 1; }
+.food-item {
+  background: rgba(24,24,24,0.95);
+  border: 1px solid rgba(201,169,110,0.1);
+  padding: 18px 16px;
+  display: flex;
+  gap: 14px;
+}
+.food-item .f-emoji { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+.food-item .f-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--warm-white); margin-bottom: 2px; }
+.food-item .f-kr { font-size: 0.72rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 7px; }
+.food-item .f-desc { font-size: 0.95rem; line-height: 1.65; color: rgba(255,255,255,0.68); }
+.food-item .f-where { margin-top: 8px; font-size: 0.82rem; color: var(--gold); }
+
+/* ══════════════════════════════
+   S11 — SHOPPING
+══════════════════════════════ */
+#s11 { background: var(--charcoal); }
+.shop-tiers { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.shop-tier {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.12);
+  border-radius: 4px;
+  padding: 18px 16px;
+}
+.shop-tier .st-badge { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+.shop-tier .st-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--warm-white); margin-bottom: 10px; }
+.shop-tier .st-body { font-size: 0.95rem; line-height: 1.8; color: rgba(255,255,255,0.68); }
+.route-steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.route-steps .step { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+.route-steps .arr { color: var(--gold); }
+.pills-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.pill { border: 1px solid rgba(201,169,110,0.3); color: var(--gold); font-size: 0.82rem; padding: 6px 11px; border-radius: 2px; }
+
+/* ══════════════════════════════
+   S12 — TRANSPORT
+══════════════════════════════ */
+#s12 { background: var(--deep); }
+.transport-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.transport-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,169,110,0.15);
+  border-radius: 4px;
+  padding: 18px 16px;
+}
+.transport-card .tc-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.transport-card .tc-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--warm-white); margin-bottom: 3px; }
+.transport-card .tc-sub { font-size: 0.68rem; color: var(--gold); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 11px; }
+.transport-card .tc-body { font-size: 0.95rem; line-height: 1.75; color: rgba(255,255,255,0.72); }
+.transport-card .tc-body strong { color: var(--gold); }
+
+/* ══════════════════════════════
+   S13 — ACCOMMODATION
+══════════════════════════════ */
+#s13 { background: var(--charcoal); }
+.hotel-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.hotel-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,169,110,0.14); border-radius: 4px; display: flex; overflow: hidden; }
+.hotel-accent { width: 4px; flex-shrink: 0; background: var(--gold); opacity: 0.6; }
+.hotel-body { padding: 16px 14px; }
+.hotel-period { font-size: 0.68rem; letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 5px; }
+.hotel-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--warm-white); line-height: 1.3; margin-bottom: 4px; }
+.hotel-addr { font-size: 0.82rem; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
+.hotel-details { font-size: 0.93rem; color: rgba(255,255,255,0.72); line-height: 1.75; }
+
+/* ══════════════════════════════
+   S14 — TIPS
+══════════════════════════════ */
+#s14 { background: var(--charcoal); }
+.tip-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+.tip-card { background: rgba(0,0,0,0.35); border: 1px solid rgba(201,169,110,0.12); border-radius: 4px; padding: 18px 16px; }
+.tip-card .ti-icon { font-size: 1.8rem; margin-bottom: 10px; }
+.tip-card .ti-title { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 11px; }
+.tip-card .ti-body { font-size: 0.95rem; line-height: 1.82; color: rgba(255,255,255,0.75); }
+.tip-card .ti-body strong { color: var(--gold-light); }
+
+/* ══════════════════════════════
+   S15 — BACK COVER
+══════════════════════════════ */
+#s15 {
+  min-height: 60svh;
+  background: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px var(--pad);
+}
+#s15 .bg-fade {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?w=900&q=70') center / cover no-repeat;
+  opacity: 0.09;
+}
+#s15 .glow { position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(201,169,110,0.07), transparent 70%); }
+#s15 .inner { position: relative; z-index: 2; }
+#s15 .kr-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(2.4rem, 14vw, 3.5rem); color: var(--gold); margin-bottom: 14px; }
+#s15 .c-divider { width: 44px; height: 1px; background: var(--gold); margin: 0 auto 18px; opacity: 0.45; }
+#s15 .c-title { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 6vw, 2rem); margin-bottom: 10px; }
+#s15 .c-sub { font-size: 0.78rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+/* ══════════════════════════════
+   BOTTOM NAV (phone)
+══════════════════════════════ */
+.bottom-nav {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(12,12,12,0.88);
+  border: 1px solid rgba(201,169,110,0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 10px 16px;
+  border-radius: 50px;
+  z-index: 999;
+}
+.bn-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+.bn-dot.active { background: var(--gold); transform: scale(1.35); }
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════
+   DESKTOP (700px+)
+══════════════════════════════ */
+@media (min-width: 700px) {
+  :root { --pad: 52px; }
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+
+  /* Side nav */
+  .side-nav {
+    display: flex !important;
+    position: fixed;
+    right: 22px; top: 50%;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+  }
+  .sn-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.25); cursor: pointer; transition: all 0.3s; }
+  .sn-dot.active { background: var(--gold); height: 20px; border-radius: 3px; }
+
+  /* Hero meta 4 col */
+  #s1 .meta-grid { grid-template-columns: repeat(4, auto); justify-content: center; gap: 40px; }
+
+  /* Split layout for photo-top on desktop */
+  .photo-top { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+  .photo-top.flip { }
+  .photo-top.flip .hero-img { order: 2; }
+  .photo-top.flip .text-body { order: 1; }
+  .photo-top .hero-img { height: 100%; max-height: none; min-height: 500px; width: 100%; }
+  .photo-top .text-body { display: flex; flex-direction: column; justify-content: center; padding: 60px 52px; }
+
+  /* Multi-col grids */
+  .food-list { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .transport-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hotel-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tip-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .shop-tiers { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+  .place-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .day-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .info-cards { flex-direction: row; }
+
+  /* Attraction cards */
+  #s1 { justify-content: center; padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="bottom-nav" id="bottomNav"></nav>
+<nav class="side-nav" id="sideNav" style="display:none;"></nav>
+
+<!-- ══════ S1: HERO ══════ -->
+<section class="section" id="s1">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+  <div class="content">
+    <p class="h-eyebrow">Travel Collection · 2026</p>
+    <h1>韩<span class="kr">国</span>之<span class="kr">旅</span></h1>
+    <p class="h-sub">Seoul · Busan</p>
+    <div class="h-divider"></div>
+    <div class="meta-grid">
+      <div class="meta-item"><div class="lbl">出发日期</div><div class="val">2026年5月8日</div></div>
+      <div class="meta-item"><div class="lbl">旅行天数</div><div class="val">10晚 · 9天</div></div>
+      <div class="meta-item"><div class="lbl">出发地</div><div class="val">新加坡</div></div>
+      <div class="meta-item"><div class="lbl">目的地</div><div class="val">首尔 + 釜山</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S2: ITINERARY ══════ -->
+<section class="section" id="s2">
+  <div class="bg-fade"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="eyebrow">Itinerary Overview</p>
+    <h2 class="section-title">完整行程总览<br><span class="gold">Day 1 — 10</span></h2>
+  </div>
+  <div class="day-list">
+    <div class="day-item"><div class="day-num">01</div><div class="day-info"><div class="d-date">5月8日 · 首尔</div><div class="d-city">抵达 · 明洞初探</div><div class="d-act">仁川机场 → 入住明洞酒店 → 明洞夜游晚餐</div></div></div>
+    <div class="day-item"><div class="day-num">02</div><div class="day-info"><div class="d-date">5月9日 · 首尔</div><div class="d-city">南大门 · 南山首尔塔</div><div class="d-act">南大门市场 → 南山首尔塔 → 明洞购物 → 搬民宿</div></div></div>
+    <div class="day-item"><div class="day-num">03</div><div class="day-info"><div class="d-date">5月10日 · 首尔</div><div class="d-city">景福宫 · 北村 · 三清洞</div><div class="d-act">景福宫 → 青瓦台 → 北村韩屋村 → 三清洞咖啡</div></div></div>
+    <div class="day-item"><div class="day-num">04</div><div class="day-info"><div class="d-date">5月11日 · 首尔→釜山</div><div class="d-city">KTX · 甘川文化村</div><div class="d-act">乘KTX高铁 → 甘川文化村 → 青沙浦灯塔 → Hill Spa</div></div></div>
+    <div class="day-item"><div class="day-num">05</div><div class="day-info"><div class="d-date">5月12日 · 釜山</div><div class="d-city">松岛缆车 · 海边游艇</div><div class="d-act">甘川周边 → 松岛缆车+天空步道 → 钻石湾夜游</div></div></div>
+    <div class="day-item"><div class="day-num">06</div><div class="day-info"><div class="d-date">5月13日 · 釜山→首尔</div><div class="d-city">KTX回程 · 南怡岛</div><div class="d-act">乘KTX返首尔 → 南怡岛日游 → 羊驼世界</div></div></div>
+    <div class="day-item"><div class="day-num">07</div><div class="day-info"><div class="d-date">5月14日 · 首尔</div><div class="d-city">江南 · COEX · 乐天世界塔</div><div class="d-act">江南 → 星空图书馆 → 石村湖 → 乐天世界塔外观</div></div></div>
+    <div class="day-item"><div class="day-num">08</div><div class="day-info"><div class="d-date">5月15日 · 首尔</div><div class="d-city">梨大 · 狎鸥亭 · 新沙洞</div><div class="d-act">梨花女大 → 狎鸥亭罗데오街 → 新沙洞林荫道</div></div></div>
+    <div class="day-item"><div class="day-num">09</div><div class="day-info"><div class="d-date">5月16日 · 首尔</div><div class="d-city">弘大 · 延南洞夜游</div><div class="d-act">弘大 → 延南洞 → 京义线森林公园 → 街头表演</div></div></div>
+    <div class="day-item"><div class="day-num">10</div><div class="day-info"><div class="d-date">5月17日 · 首尔→新加坡</div><div class="d-city">收尾购物 · 返程</div><div class="d-act">弘大最后购物 → 取行李 → 飞回新加坡</div></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S3: GYEONGBOKGUNG ══════ -->
+<section class="section photo-hero" id="s3">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1548115184-bc6544d06a58?w=1200&q=85');"></div>
+  <div class="grad"></div>
+  <div class="inner">
+    <span class="tag">首尔 · 历史宫殿区</span>
+    <h2 class="big-title">景福宫</h2>
+    <p class="sub-italic">Gyeongbokgung Palace · 建于1395年</p>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="ic-icon">🏛️</div>
+        <div class="ic-title">历史背景</div>
+        <div class="ic-body">朝鲜王朝第一座宫殿，名字取自《诗经》「洪大之福」。1592年壬辰倭乱被焚，19世纪末重建，现部分修复，展现朝鲜建筑巅峰之作。</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">✨</div>
+        <div class="ic-title">必看亮点</div>
+        <div class="ic-body">光化门（正门）· 勤政殿（王座大殿）· 庆会楼（湖上宫殿）· 香远亭荷花池。<strong style="color:var(--gold)">穿韩服免费入场</strong>（约₩15,000–20,000/小时）</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🗺️</div>
+        <div class="ic-title">前往路线</div>
+        <div class="ic-body">景福宫 → 步行5分钟 → 青瓦台（前总统府，免费）→ 步行10分钟 → 北村韩屋村 → 三清洞</div>
+      </div>
+    </div>
+    <div class="metro-badge">🚇 地铁3号线 · 景福宫站3号出口 · 步行3分钟 · 开放09:00–18:00 · 周二闭馆</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S4: BUKCHON ══════ -->
+<section class="section photo-top" id="s4">
+  <div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=900&q=85" alt="北村韩屋村" loading="lazy">
+    <div class="img-cap">北村韩屋村 · Bukchon Hanok Village</div>
+  </div>
+  <div class="text-body">
+    <p class="eyebrow">首尔 · 传统与文艺</p>
+    <div class="gold-bar"></div>
+    <h2 class="slide-head">北村韩屋村</h2>
+    <p class="slide-sub">Bukchon Hanok Village</p>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>朝鲜时代贵族（两班）居住地，现存约900座传统韩屋，是真实居民社区，非景区复原</li>
+      <li><span class="bullet">◆</span><strong>北村八景</strong>：第2景高地俯瞰全景最著名，早上8点前人少光线极佳，最适合拍照</li>
+      <li><span class="bullet">◆</span>⚠️ 居民区请保持安静，禁止大声喧哗，尊重当地居民</li>
+    </ul>
+    <hr class="section-divider">
+    <h3 class="sub-heading">三清洞 <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light)">Samcheongdong</span></h3>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>首尔最具文艺气息街区，独立咖啡馆、艺廊、手工艺品店林立</li>
+      <li><span class="bullet">◆</span>必试：手冲咖啡 + 传统打糕（떡）+ 药果（약과）</li>
+    </ul>
+    <div class="route-box"><strong>路线：</strong>景福宫北门 → 步行8分钟 → 北村第2景 → 步行5分钟 → 三清洞 → 步行20分钟 → 安国地铁3号线</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S5: NAMSAN + MYEONGDONG ══════ -->
+<section class="section photo-top flip" id="s5">
+  <div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?w=900&q=85" alt="南山首尔塔" loading="lazy" style="object-position:center 30%;">
+    <div class="img-cap">N Seoul Tower · 南山首尔塔</div>
+  </div>
+  <div class="text-body">
+    <p class="eyebrow">首尔 · 城市地标</p>
+    <div class="gold-bar"></div>
+    <h2 class="slide-head">南山首尔塔</h2>
+    <p class="slide-sub">N Seoul Tower · 建于1969年，高236米</p>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>360度旋转餐厅与观景台，天气好时俯瞰整个首尔盆地，傍晚或夜晚前往最震撼</li>
+      <li><span class="bullet">◆</span>必做：将爱情锁挂在瞭望台围栏，与爱人留下永恒纪念</li>
+      <li><span class="bullet">◆</span>步行上山约25分钟 / 南山缆车往返₩15,000</li>
+    </ul>
+    <hr class="section-divider">
+    <h3 class="sub-heading">明洞购物街 <span style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--gold-light)">Myeongdong</span></h3>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>护肤品天堂：Innisfree · Olive Young · Etude House · The Face Shop</li>
+      <li><span class="bullet">◆</span>街头小吃：炸鸡 · 奶酪土豆 · 鸡蛋糕 · 紫薯冰淇淋</li>
+      <li><span class="bullet">◆</span>明洞换钱胡同汇率最优，建议在此兑换韩元</li>
+    </ul>
+    <div class="route-box"><strong>路线：</strong>地铁4号线明洞站8号出口 → 明洞步行街 → 步行/打车 → 南山缆车站 → 南山首尔塔</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S6: HONGDAE ══════ -->
+<section class="section photo-top" id="s6">
+  <div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1598976958125-7296178f9bd3?w=900&q=85" alt="弘大" loading="lazy">
+    <div class="img-cap">弘大 · Hongdae</div>
+  </div>
+  <div class="text-body">
+    <p class="eyebrow">首尔 · 年轻文化核心</p>
+    <div class="gold-bar"></div>
+    <h2 class="slide-head">弘大 · 延南洞</h2>
+    <p class="slide-sub">Hongdae · Yeonnamdong</p>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>弘益大学周边，1980-90年代兴起的地下文化圣地，街头艺术、Live音乐、夜市著称</li>
+      <li><span class="bullet">◆</span>购物价格亲民：年轻潮牌、二手古着、独立设计集中地</li>
+      <li><span class="bullet">◆</span>夜生活：周末街头表演者占满各角落，氛围极度热闹</li>
+      <li><span class="bullet">◆</span>美食：炸鸡+啤酒（치맥）· 年糕汤 · 部队锅</li>
+    </ul>
+    <div class="highlight-box">🌿 <strong>京义线森林公园</strong>：废弃铁路改造的6公里线型公园，傍晚两旁餐厅灯光浪漫，散步绝佳体验<br><br>🏘️ <strong>延南洞</strong>：紧邻弘大，欧式小清新风格，精品咖啡馆+创意餐厅，近年首尔最火新兴街区</div>
+    <div class="route-box"><strong>路线：</strong>地铁2号线弘大入口站9号出口 → 弘大商业区 → 向北步行10分钟 → 延南洞 → 沿京义线森林公园漫步约40分钟</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S7: GANGNAM ══════ -->
+<section class="section" id="s7">
+  <div class="bg-fade"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="eyebrow">首尔 · 江南富人区</p>
+    <div class="gold-bar"></div>
+    <h2 class="section-title">江南 · 狎鸥亭 · 新沙洞</h2>
+  </div>
+  <div class="place-cards">
+    <div class="place-card">
+      <div class="pc-icon">🏙️</div>
+      <div class="pc-title">江南 · COEX Mall</div>
+      <div class="pc-sub">Gangnam District</div>
+      <div class="pc-body">亚洲最大地下购物中心之一，内有<strong style="color:var(--gold)">星空图书馆</strong>（三层楼高书架，5万本书，免费）—— 首尔必打卡网红地<br><br>石村湖散步 · 乐天世界塔（555米，韩国第一高楼）外观打卡<br><br>🚇 地铁2号线江南站步行10分钟</div>
+    </div>
+    <div class="place-card">
+      <div class="pc-icon">💄</div>
+      <div class="pc-title">狎鸥亭罗데오街</div>
+      <div class="pc-sub">Apgujeong Rodeo Street</div>
+      <div class="pc-body">韩国整容医院最密集区域，高端购物与潮流文化中心。欧美奢侈品牌 · 韩国设计师品牌 · 明星同款店<br><br>⭐ 经常能在街头偶遇韩国艺人或偶像团体<br><br>🚇 地铁3号线狎鸥亭站5号出口</div>
+    </div>
+    <div class="place-card">
+      <div class="pc-icon">🌿</div>
+      <div class="pc-title">新沙洞林荫道</div>
+      <div class="pc-sub">Garosu-gil · Sinsa</div>
+      <div class="pc-body">法国梧桐树成荫，首尔最优雅的购物散步区。小众设计师品牌 · 精品咖啡馆 · 网红餐厅。氛围比明洞和弘大更高级、更安静。必逛主街及背后「细街」（세로수길）</div>
+    </div>
+    <div class="place-card" style="background:rgba(201,169,110,0.05);border-color:rgba(201,169,110,0.25);">
+      <div class="pc-icon">🚇</div>
+      <div class="pc-title">江南一日路线建议</div>
+      <div class="pc-sub">Recommended Route</div>
+      <div class="pc-body">江南站 → COEX Mall（星空图书馆）<br>蚕室站 → 石村湖 → 乐天世界塔外观<br>狎鸥亭站 → 罗데오街<br>步行/打车15分钟 → 新沙洞林荫道</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S8: BUSAN ══════ -->
+<section class="section photo-hero" id="s8">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=1200&q=85');"></div>
+  <div class="grad"></div>
+  <div class="inner">
+    <span class="tag">韩国第二大城市 · 海滨之都</span>
+    <h2 class="big-title">釜山</h2>
+    <p class="sub-italic">Busan · 彩色山村与碧蓝大海的完美邂逅</p>
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="ic-icon">🎨</div>
+        <div class="ic-title">甘川文化村</div>
+        <div class="ic-body">「韩国的马丘比丘」。韩战难民聚居地，2009年改造为彩色艺术村，5000户居民仍在此生活。购买手绘地图（₩2,000）寻找17个艺术装置打卡点，建议早上9–10点前往，人少光线好。</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🚡</div>
+        <div class="ic-title">松岛缆车 · 天空步道</div>
+        <div class="ic-body">韩国第一条海上缆车，全长1.62公里，透明底板可直视脚下大海。建议傍晚前往。天空步道365米透明玻璃栈桥伸入大海。票价：普通₩15,000 / 透明₩20,000（往返）</div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon">🌊</div>
+        <div class="ic-title">海云台 · 青沙浦 · 游艇</div>
+        <div class="ic-body">釜山最著名海滩。青沙浦灯塔周边是釜山最美咖啡一条街，傍晚亮灯极美。夜游钻石湾游艇欣赏广安大桥灯光秀，约航行1小时，极为震撼。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S9: NAMI ISLAND ══════ -->
+<section class="section photo-top flip" id="s9">
+  <div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1568126070928-b1fb6bf48a32?w=900&q=85" alt="南怡岛" loading="lazy">
+    <div class="img-cap">南怡岛 · Nami Island</div>
+  </div>
+  <div class="text-body">
+    <p class="eyebrow">Day 6 · 一日游</p>
+    <div class="gold-bar"></div>
+    <h2 class="slide-head">南怡岛日游</h2>
+    <p class="slide-sub">Nami Island · 羊驼世界 · 铁路自行车</p>
+    <ul class="info-list">
+      <li><span class="bullet">◆</span>因韩剧《冬季恋歌》（2002年）取景而名声大噪，是韩国最浪漫旅游圣地</li>
+      <li><span class="bullet">◆</span>5月春末树木葱郁、鲜花盛放，骑自行车环岛约30分钟，岛内有鸵鸟、松鼠随处走动</li>
+    </ul>
+    <div class="highlight-box">🦙 <strong>羊驼世界</strong>：可近距离喂食羊驼、迷你马、梅花鹿，爆红韩国打卡地<br><br>🚂 <strong>铁路自行车</strong>：沿旧铁路骑行穿越山谷与隧道，约3公里40分钟，2–4人合坐脚踏车</div>
+    <div class="route-box"><strong>强烈推荐：</strong>提前在Klook预订套票（南怡岛+羊驼世界+铁路自行车一日游），约₩85,000–100,000/人，含接送和门票</div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S10: FOOD ══════ -->
+<section class="section" id="s10">
+  <div class="bg-fade"></div>
+  <div style="position:relative;z-index:1;">
+    <p class="eyebrow">Culinary Guide</p>
+    <div class="gold-bar"></div>
+    <h2 class="section-title">韩国美食<br><span class="gold">必吃完全指南</span></h2>
+  </div>
+  <div class="food-list">
+    <div class="food-item"><div class="f-emoji">🍗</div><div><div class="f-name">炸鸡+啤酒</div><div class="f-kr">치맥 · Chimaek</div><div class="f-desc">韩国国民组合，弘大夜晚必体验。外皮酥脆内嫩，搭配冰啤酒，氛围满分。</div><div class="f-where">📍 弘大 · 明洞</div></div></div>
+    <div class="food-item"><div class="f-emoji">🥩</div><div><div class="f-name">三层肉烤肉</div><div class="f-kr">삼겹살 · Samgyeopsal</div><div class="f-desc">自烤猪五花，配生菜、大蒜、大酱。韩国餐桌最经典之选，全首尔皆有。</div><div class="f-where">📍 全首尔皆有</div></div></div>
+    <div class="food-item"><div class="f-emoji">🍲</div><div><div class="f-name">参鸡汤</div><div class="f-kr">삼계탕 · Samgyetang</div><div class="f-desc">整鸡塞入糯米人参炖煮，滋补暖身，推荐在传统餐厅享用。</div><div class="f-where">📍 明洞 · 景福宫周边</div></div></div>
+    <div class="food-item"><div class="f-emoji">🐷</div><div><div class="f-name">釜山猪肉汤饭</div><div class="f-kr">돼지국밥 · Dwaeji Gukbap</div><div class="f-desc">釜山灵魂料理，猪骨白汤配饭，当地人早餐必吃。推荐「宋亭猪肉汤饭」。</div><div class="f-where">📍 釜山·海云台市场</div></div></div>
+    <div class="food-item"><div class="f-emoji">🦑</div><div><div class="f-name">釜山鱼糕</div><div class="f-kr">어묵 · Eomuk</div><div class="f-desc">釜山著名小吃，热汤锅里串着各种鱼饼。南浦洞鱼糕最著名，₩500起/串。</div><div class="f-where">📍 南浦洞 · 札嘎其市场</div></div></div>
+    <div class="food-item"><div class="f-emoji">🍜</div><div><div class="f-name">刀切面+海鲜煎饼</div><div class="f-kr">칼국수+파전 · Kalguksu</div><div class="f-desc">南大门市场必吃组合。新鲜手工刀切面配海鲜煎饼，600年传统市场的味道。</div><div class="f-where">📍 南大门市场</div></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S11: SHOPPING ══════ -->
+<section class="section" id="s11">
+  <p class="eyebrow">Shopping Guide</p>
+  <div class="gold-bar"></div>
+  <h2 class="section-title">购物完全攻略<br><span class="gold">路线与必买清单</span></h2>
+  <div class="shop-tiers">
+    <div class="shop-tier">
+      <div class="st-badge">★ 平价购物</div>
+      <div class="st-title">东大门 · 南大门 · 弘大 · 梨大</div>
+      <div class="st-body">🛍️ 东大门：夜市批发零售，DDP设计展览<br>🛍️ 南大门：600年历史传统市场，可砍价<br>🛍️ 弘大：年轻潮牌、二手古着、街头文化<br>🛍️ 梨大：本土女装、文具、平价化妆品</div>
+    </div>
+    <div class="shop-tier">
+      <div class="st-badge">★★ 中档购物</div>
+      <div class="st-title">明洞 · 弘大 · COEX</div>
+      <div class="st-body">🏪 明洞：护肤品天堂，Olive Young最划算<br>🏪 弘大：独立设计师品牌、创意小店<br>🏪 COEX：星空图书馆+大型购物中心<br>🏪 梨大→新村→弘大：一日购物黄金路线</div>
+    </div>
+    <div class="shop-tier">
+      <div class="st-badge">★★★ 高端购物</div>
+      <div class="st-title">狎鸥亭 · 新沙洞 · 清潭洞</div>
+      <div class="st-body">💎 狎鸥亭：欧美奢侈品牌 + 明星同款店<br>💎 新沙洞林荫道：设计师品牌+精品咖啡<br>💎 清潭洞：顶级餐厅与艺廊汇聚<br>💎 氛围最高级，适合品质旅行者</div>
+    </div>
+  </div>
+  <div class="route-box" style="margin-top:16px;">
+    <strong style="color:var(--gold);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;display:block;margin-bottom:10px;">🗺️ 推荐一日购物路线（预算型）</strong>
+    <div class="route-steps">
+      <span class="step">09:00 梨大</span><span class="arr">→</span>
+      <span class="step">11:00 新村</span><span class="arr">→</span>
+      <span class="step">13:00 弘大</span><span class="arr">→</span>
+      <span class="step">15:00 延南洞</span><span class="arr">→</span>
+      <span class="step">18:00 东大门夜市</span><span class="arr">→</span>
+      <span class="step">21:00 清溪川</span>
+    </div>
+  </div>
+  <div style="margin-top:18px;">
+    <p style="font-size:0.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">🛒 必买清单</p>
+    <div class="pills-wrap">
+      <span class="pill">Laneige水睡面膜</span><span class="pill">COSRX蜗牛精华</span><span class="pill">Papa Recipe蜂蜜面膜</span>
+      <span class="pill">海苔零食</span><span class="pill">蜂蜜黄油薯片</span><span class="pill">辣炒年糕片</span>
+      <span class="pill">午餐肉礼盒</span><span class="pill">红参产品</span><span class="pill">NEOFLAM平底锅</span><span class="pill">韩国袜子</span>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S12: TRANSPORT ══════ -->
+<section class="section" id="s12">
+  <p class="eyebrow">Getting Around</p>
+  <div class="gold-bar"></div>
+  <h2 class="section-title">交通全攻略<br><span class="gold">地铁 · KTX · 打车</span></h2>
+  <div class="transport-cards">
+    <div class="transport-card"><div class="tc-icon">✈️</div><div class="tc-title">机场 ↔ 市区</div><div class="tc-sub">Airport Transfer</div><div class="tc-body"><strong>AREX机场快线</strong>：直达弘大/首尔站，约43分钟，₩9,500<br><strong>普通地铁</strong>：约70分钟，₩4,150，较省钱<br><strong>机场大巴</strong>至明洞：约60–90分钟，₩15,000</div></div>
+    <div class="transport-card"><div class="tc-icon">💳</div><div class="tc-title">T-money 交通卡</div><div class="tc-sub">Transit Card</div><div class="tc-body">机场、便利店（CU/GS25）、地铁站均可购买，₩4,000押金<br>可乘首尔全线地铁、公交、釜山地铁、打车付款<br><strong>建议一抵达机场立即购买，充值₩50,000–70,000</strong></div></div>
+    <div class="transport-card"><div class="tc-icon">🚄</div><div class="tc-title">首尔 ↔ 釜山 KTX</div><div class="tc-sub">High Speed Rail · 约2.5小时</div><div class="tc-body"><strong>去程</strong>：KTX123 · 首尔站10:12 → 釜山站13:35<br><strong>返程</strong>：KTX108 · 釜山站15:25 → 首尔站18:45<br>提前在Korail官网或App订票，旺季须提前1–2周</div></div>
+    <div class="transport-card"><div class="tc-icon">🚇</div><div class="tc-title">首尔地铁</div><div class="tc-sub">Seoul Metro Tips</div><div class="tc-body">首尔地铁共9条主线，覆盖全市所有景点<br><strong>必用App</strong>：Naver Map（导航最准）· Kakao Metro（地铁专用）<br>末班车约凌晨12点 · 车内禁止饮食<br><strong>打车</strong>：Kakao T叫车App，起步₩4,800</div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S13: ACCOMMODATION ══════ -->
+<section class="section" id="s13">
+  <p class="eyebrow">Accommodation</p>
+  <div class="gold-bar"></div>
+  <h2 class="section-title">住宿安排<br><span class="gold">四处精选住所</span></h2>
+  <div class="hotel-cards">
+    <div class="hotel-card"><div class="hotel-accent"></div><div class="hotel-body"><div class="hotel-period">Day 1 · 5月8–9日</div><div class="hotel-name">索拉戈明洞酒店<br>Sollago Myeongdong Hotel</div><div class="hotel-addr">首尔中区忠武路 · 步行5分钟至明洞</div><div class="hotel-details">✦ 临近明洞、南大门、南山首尔塔<br>✦ 适合抵达首日，出入方便<br>✦ 地铁4号线明洞站步行3分钟<br>✦ 约SGD 60.57/人</div></div></div>
+    <div class="hotel-card"><div class="hotel-accent"></div><div class="hotel-body"><div class="hotel-period">Day 2–3 · 5月9–11日</div><div class="hotel-name">明洞民宿<br>Myeongdong Guesthouse</div><div class="hotel-addr">首尔中区退溪路 · 明洞核心地带</div><div class="hotel-details">✦ 步行可达明洞、南山首尔塔<br>✦ 性价比高，周边便利店餐厅密集<br>✦ 适合预算控旅行者<br>✦ 约SGD 87.92（含2晚）</div></div></div>
+    <div class="hotel-card"><div class="hotel-accent" style="background:var(--gold-light);"></div><div class="hotel-body"><div class="hotel-period">Day 4–5 · 5月11–13日</div><div class="hotel-name">釜山迎武游行酒店<br>Busan Yeongmu Parade Hotel</div><div class="hotel-addr">釜山海云台区海边路 · 直面海滩</div><div class="hotel-details">✦ 王炸位置：开窗即见大海！<br>✦ 步行可达海云台市场<br>✦ 打车至甘川文化村约₩22,000<br>✦ 约SGD 84.58（含2晚）</div></div></div>
+    <div class="hotel-card"><div class="hotel-accent"></div><div class="hotel-body"><div class="hotel-period">Day 6–10 · 5月13–17日</div><div class="hotel-name">弘大民宿<br>Hongdae Guesthouse</div><div class="hotel-addr">麻浦区新村路 · 弘大地铁站步行10分钟</div><div class="hotel-details">✦ 弘大、延南洞、新村三大街区环绕<br>✦ 最后一天打包后仍可继续购物<br>✦ AREX弘大站直达仁川机场<br>✦ 约SGD 175.92（含4晚）</div></div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S14: TIPS ══════ -->
+<section class="section" id="s14">
+  <p class="eyebrow">Travel Tips & Essentials</p>
+  <div class="gold-bar"></div>
+  <h2 class="section-title">旅行必备<br><span class="gold">出发前必读清单</span></h2>
+  <div class="tip-cards">
+    <div class="tip-card"><div class="ti-icon">📋</div><div class="ti-title">行前必办</div><div class="ti-body">✅ 护照有效期需超出旅行6个月以上<br>✅ K-ETA电子旅行许可（提前72小时申请，约₩10,000）<br>✅ 提前订KTX高铁票（korail.go.kr）<br>✅ 预订南怡岛套票（Klook）<br>✅ 旅游保险（已购Singlife）</div></div>
+    <div class="tip-card"><div class="ti-icon">📱</div><div class="ti-title">必下载 App</div><div class="ti-body">🗺️ <strong>Naver Map</strong>：导航最准确<br>🚇 <strong>Kakao Metro</strong>：地铁专用<br>🚕 <strong>Kakao T</strong>：叫车App，安全可靠<br>🌐 <strong>Papago</strong>：拍照翻译韩文菜单<br>🎫 <strong>Klook</strong>：景点门票预订<br>📶 提前预订WiFi蛋或韩国SIM卡</div></div>
+    <div class="tip-card"><div class="ti-icon">💰</div><div class="ti-title">货币与消费</div><div class="ti-body">💱 约1新币 ≈ 1,100韩元<br>💱 明洞换钱胡同汇率最优，建议带现金兑换<br>💳 大部分商店接受信用卡<br>💵 建议随身备₩50,000–100,000现金<br>🏪 便利店（CU/GS25）24小时，可取现</div></div>
+    <div class="tip-card"><div class="ti-icon">🌤️</div><div class="ti-title">天气与穿搭</div><div class="ti-body">🌡️ 5月首尔：15–23°C，日夜温差大<br>🌡️ 5月釜山：气温相近，海边风大<br>🧥 必备轻薄外套 + 防风外套<br>☀️ 防晒霜必带（5月紫外线较强）<br>👘 穿韩服：景福宫、北村附近约₩15,000–25,000/2小时</div></div>
+    <div class="tip-card"><div class="ti-icon">🙏</div><div class="ti-title">礼仪须知</div><div class="ti-body">🤫 地铁、餐厅保持安静，不大声喧哗<br>🤲 双手接递物品，表示尊重长辈<br>🚫 韩国一般不需给小费<br>🏘️ 北村韩屋村居民区请保持安静<br>⏰ 便利店24小时，随时可加热食物</div></div>
+    <div class="tip-card"><div class="ti-icon">🆘</div><div class="ti-title">紧急联络</div><div class="ti-body">🚔 警察报警：<strong>112</strong><br>🚑 紧急救护：<strong>119</strong><br>ℹ️ 旅游热线：<strong>1330</strong>（中文服务）<br>📍 新加坡驻韩使馆：+82-2-774-2628<br>💊 便利店有基础药品，附近也有药局</div></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══════ S15: BACK COVER ══════ -->
+<section class="section" id="s15">
+  <div class="bg-fade"></div>
+  <div class="glow"></div>
+  <div class="inner">
+    <p class="kr-text">안녕히 가세요</p>
+    <div class="c-divider"></div>
+    <h2 class="c-title">旅途愉快，一路平安</h2>
+    <p class="c-sub">Seoul · Busan · May 2026</p>
+  </div>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('.section[id]');
+  const bottomNav = document.getElementById('bottomNav');
+  const sideNav = document.getElementById('sideNav');
+  const labels = ['封面','行程','景福宫','北村','南山塔','弘大','江南','釜山','南怡岛','美食','购物','交通','住宿','贴士','结尾'];
+
+  sections.forEach((sec, i) => {
+    const bd = document.createElement('div');
+    bd.className = 'bn-dot' + (i === 0 ? ' active' : '');
+    bd.title = labels[i] || '';
+    bd.onclick = () => sec.scrollIntoView({ behavior: 'smooth' });
+    bottomNav.appendChild(bd);
+
+    const sd = document.createElement('div');
+    sd.className = 'sn-dot' + (i === 0 ? ' active' : '');
+    sd.title = labels[i] || '';
+    sd.onclick = () => sec.scrollIntoView({ behavior: 'smooth' });
+    sideNav.appendChild(sd);
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = [...sections].indexOf(e.target);
+        document.querySelectorAll('.bn-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+        document.querySelectorAll('.sn-dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+      }
+    });
+  }, { threshold: 0.35 });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
